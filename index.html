@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Executiva · Divisão de Meta de Serviços</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --azul: #1B3A6B;
+  --azul-mid: #2E75B6;
+  --azul-lite: #e8f1fb;
+  --verde: #2d6a4f;
+  --verde-lite: #e8f5ee;
+  --amber: #b45309;
+  --amber-lite: #fef3c7;
+  --red: #9b2335;
+  --red-lite: #fce8eb;
+  --cinza: #f5f4f1;
+  --cinza-mid: #e8e6e0;
+  --cinza-dark: #6b6760;
+  --texto: #1a1917;
+  --texto-sub: #5c5a55;
+  --border: rgba(0,0,0,0.08);
+  --white: #ffffff;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f0ede8;
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--azul);
+  color: white;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(46,117,182,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 80% at 10% 80%, rgba(255,255,255,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  min-height: 340px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  align-items: center;
+  gap: 3rem;
+  position: relative;
+  z-index: 1;
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+.hero-eyebrow span {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+.hero-eyebrow .dot { width: 5px; height: 5px; border-radius: 50%; background: #4da6ff; flex-shrink: 0; }
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 400;
+  color: white;
+  margin-bottom: 1rem;
+}
+.hero h1 em { font-style: italic; color: #7ec8ff; }
+.hero-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  max-width: 480px;
+  line-height: 1.7;
+}
+.hero-badges {
+  display: flex;
+  gap: 8px;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.hero-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.8);
+  border: 0.5px solid rgba(255,255,255,0.15);
+  letter-spacing: .03em;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.06);
+  border: 0.5px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  backdrop-filter: blur(4px);
+}
+.hero-stat { text-align: center; padding: 0.75rem 0.5rem; }
+.hero-stat-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: white;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat-val.green { color: #7fffc4; }
+.hero-stat-val.blue { color: #7ec8ff; }
+.hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: .06em; }
+
+/* ── NAV ── */
+.nav-wrap {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.nav {
+  display: flex;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0;
+  padding: 14px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--texto-sub);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all .18s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-btn svg { width: 14px; height: 14px; opacity: .6; }
+.nav-btn:hover { color: var(--texto); }
+.nav-btn.active { color: var(--azul-mid); border-bottom-color: var(--azul-mid); font-weight: 500; }
+
+/* ── LAYOUT ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 2.5rem; }
+.section { display: none; padding: 2.5rem 0 3rem; animation: fadeIn .25s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--azul);
+  margin-bottom: 0.4rem;
+}
+.section-sub { font-size: 13px; color: var(--texto-sub); margin-bottom: 2rem; }
+
+/* ── CARDS ── */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+.card-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--texto-sub);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.card-title svg { width: 14px; height: 14px; opacity: .5; flex-shrink: 0; }
+
+/* ── GRID ── */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; }
+
+/* ── METRIC CARDS ── */
+.metric {
+  background: var(--cinza);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--cinza-mid);
+}
+.metric-label { font-size: 10px; text-transform: uppercase; letter-spacing: .09em; color: var(--cinza-dark); margin-bottom: 6px; font-weight: 500; }
+.metric-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--texto);
+  margin-bottom: 3px;
+}
+.metric-val.green { color: var(--verde); }
+.metric-val.blue { color: var(--azul-mid); }
+.metric-sub { font-size: 11px; color: var(--texto-sub); }
+
+/* ── CHARTS ── */
+.chart-wrap { position: relative; width: 100%; }
+
+/* ── TABLE ── */
+.tbl-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--texto-sub);
+  background: var(--cinza);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--texto); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--cinza); }
+.num { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.tbl-total td { background: var(--azul); color: white; font-weight: 600; }
+.tbl-total td:first-child { border-radius: 0; }
+.pill-g { background: var(--verde-lite); color: var(--verde); font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; }
+.pill-b { background: var(--azul-lite); color: var(--azul); font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; }
+
+/* ── INSIGHTS ── */
+.insight {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--cinza);
+  border-left: 3px solid transparent;
+  margin-bottom: 10px;
+}
+.insight:last-child { margin-bottom: 0; }
+.insight.green { border-left-color: var(--verde); background: var(--verde-lite); }
+.insight.blue { border-left-color: var(--azul-mid); background: var(--azul-lite); }
+.insight.amber { border-left-color: var(--amber); background: var(--amber-lite); }
+.insight.red { border-left-color: var(--red); background: var(--red-lite); }
+.insight-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.insight-body strong { font-weight: 600; display: block; font-size: 13px; margin-bottom: 2px; color: var(--texto); }
+.insight-body p { font-size: 13px; color: var(--texto-sub); line-height: 1.5; }
+
+/* ── PROGRESS ── */
+.prog-row { margin-bottom: 14px; }
+.prog-row:last-child { margin-bottom: 0; }
+.prog-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--texto-sub); margin-bottom: 5px; }
+.prog-label span:last-child { font-weight: 600; color: var(--texto); font-family: 'JetBrains Mono', monospace; }
+.prog-bg { height: 6px; border-radius: 20px; background: var(--cinza-mid); overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 20px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+
+/* ── RISK GRID ── */
+.risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.risk-card { padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: white; }
+.risk-tag { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; display: inline-block; margin-bottom: 7px; letter-spacing: .04em; text-transform: uppercase; }
+.tag-ok { background: var(--verde-lite); color: var(--verde); }
+.tag-warn { background: var(--amber-lite); color: var(--amber); }
+.tag-risk { background: var(--red-lite); color: var(--red); }
+.risk-title { font-size: 12px; font-weight: 600; color: var(--texto); margin-bottom: 4px; }
+.risk-desc { font-size: 11px; color: var(--texto-sub); line-height: 1.5; }
+
+/* ── KPI COMPARE ── */
+.kpi-vs { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 0; align-items: stretch; }
+.kpi-vs-col { display: flex; flex-direction: column; gap: 8px; }
+.kpi-vs-divider { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 30px; }
+.kpi-vs-label {
+  text-align: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+}
+.kpi-row {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--cinza);
+  border-left: 3px solid transparent;
+}
+.kpi-row.pc { border-left-color: var(--verde); }
+.kpi-row.mc { border-left-color: var(--azul-mid); }
+.kpi-row-lbl { font-size: 10px; color: var(--cinza-dark); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; font-weight: 500; }
+.kpi-row-val { font-size: 14px; font-weight: 600; color: var(--texto); }
+.vs-circle {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--cinza-mid); display: flex; align-items: center;
+  justify-content: center; font-size: 11px; font-weight: 600; color: var(--cinza-dark);
+}
+
+/* ── PILLAR ── */
+.pillar {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--cinza);
+  align-items: flex-start;
+}
+.pillar-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  color: var(--azul-mid);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 28px;
+  margin-top: 2px;
+}
+.pillar-title { font-size: 13px; font-weight: 600; color: var(--texto); margin-bottom: 3px; }
+.pillar-text { font-size: 12px; color: var(--texto-sub); line-height: 1.5; }
+
+/* ── ARGUMENT ── */
+.arg {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: white;
+  margin-bottom: 10px;
+  transition: box-shadow .18s;
+}
+.arg:hover { box-shadow: var(--shadow-md); }
+.arg:last-child { margin-bottom: 0; }
+.arg-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--azul-lite);
+  color: var(--azul);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-family: 'DM Serif Display', serif;
+}
+.arg-title { font-size: 13px; font-weight: 600; color: var(--texto); margin-bottom: 4px; }
+.arg-text { font-size: 12px; color: var(--texto-sub); line-height: 1.6; }
+
+/* ── CONCLUSION BOX ── */
+.conclusion {
+  background: var(--azul);
+  border-radius: var(--radius);
+  padding: 2rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+.conclusion h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: white;
+  margin-bottom: 0.75rem;
+}
+.conclusion p { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.7; }
+
+/* ── SUGGEST ── */
+.suggest {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.suggest:last-child { border-bottom: none; padding-bottom: 0; }
+.suggest-icon {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: var(--azul-lite);
+  color: var(--azul-mid);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.suggest-icon svg { width: 16px; height: 16px; }
+.suggest-title { font-size: 13px; font-weight: 600; color: var(--texto); margin-bottom: 2px; }
+.suggest-text { font-size: 12px; color: var(--texto-sub); line-height: 1.5; }
+
+/* ── KPI TABLE ── */
+.kpi-monitor th:first-child { text-align: left; }
+.kpi-monitor td:first-child { font-weight: 500; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--azul);
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .hero-grid { grid-template-columns: 1fr; padding: 1.5rem; }
+  .hero-stats { display: none; }
+  .container { padding: 0 1.25rem; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .risk-grid { grid-template-columns: 1fr; }
+  .kpi-vs { grid-template-columns: 1fr; }
+  .kpi-vs-divider { display: none; }
+  .nav { padding: 0 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">
+        <div class="dot"></div>
+        <span>Gestão de Portfólios Comerciais</span>
+        <div class="dot"></div>
+        <span>Jun–Dez / 2026</span>
+      </div>
+      <h1>Divisão de Meta<br>de <em>Serviços</em></h1>
+      <p class="hero-sub">Proposta executiva e estratégica para distribuição da meta entre os portfólios de Médias Contas e Pequenas Contas, com racional baseado em dados, análise operacional e argumentos para diretoria.</p>
+      <div class="hero-badges">
+        <span class="hero-badge">Proposta 75% / 25%</span>
+        <span class="hero-badge">~R$ 100k / coordenador</span>
+        <span class="hero-badge">Uso Interno · Diretoria</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">125</div>
+        <div class="hero-stat-label">Municípios</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">4</div>
+        <div class="hero-stat-label">Coordenadores</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val green">25%</div>
+        <div class="hero-stat-label">Pequenas</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val blue">75%</div>
+        <div class="hero-stat-label">Médias</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showTab('visao')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Visão Geral
+    </button>
+    <button class="nav-btn" onclick="showTab('meta')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2"/></svg>
+      Metas Mensais
+    </button>
+    <button class="nav-btn" onclick="showTab('analise')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 20V10m4 10V4m4 16v-6m4 6v-3"/></svg>
+      Análise
+    </button>
+    <button class="nav-btn" onclick="showTab('racional')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Racional
+    </button>
+    <button class="nav-btn" onclick="showTab('acoes')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Ações & Monitoramento
+    </button>
+  </nav>
+</div>
+
+<!-- ===== VISÃO GERAL ===== -->
+<div id="tab-visao" class="section active">
+  <div class="container">
+    <p class="section-title">Visão Geral</p>
+    <p class="section-sub">Panorama executivo da proposta de divisão de meta e dados comparativos dos portfólios.</p>
+
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="metric">
+        <div class="metric-label">Municípios totais</div>
+        <div class="metric-val">125</div>
+        <div class="metric-sub">66 Peq. + 59 Méd.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Meta Pequenas Contas</div>
+        <div class="metric-val green">25%</div>
+        <div class="metric-sub">1 coordenador</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Meta Médias Contas</div>
+        <div class="metric-val blue">75%</div>
+        <div class="metric-sub">3 coordenadores</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Meta / coordenador</div>
+        <div class="metric-val">~100k</div>
+        <div class="metric-sub">Equilíbrio base</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.5rem">
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
+          Distribuição de municípios
+        </div>
+        <div class="chart-wrap" style="height:190px"><canvas id="c-pizza"></canvas></div>
+        <div style="display:flex;gap:16px;justify-content:center;margin-top:12px">
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;background:#2d6a4f;display:inline-block"></span>Pequenas: 66 (53%)</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;background:#2E75B6;display:inline-block"></span>Médias: 59 (47%)</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+          Divisão da meta proposta (75%/25%)
+        </div>
+        <div class="chart-wrap" style="height:190px"><canvas id="c-donut"></canvas></div>
+        <div style="display:flex;gap:16px;justify-content:center;margin-top:12px">
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;background:#2E75B6;display:inline-block"></span>Médias: 75%</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;background:#52b788;display:inline-block"></span>Pequenas: 25%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Comparativo dos portfólios
+      </div>
+      <div class="kpi-vs">
+        <div class="kpi-vs-col">
+          <div class="kpi-vs-label" style="background:var(--verde-lite);color:var(--verde)">Pequenas Contas</div>
+          <div class="kpi-row pc"><div class="kpi-row-lbl">Municípios</div><div class="kpi-row-val">66</div></div>
+          <div class="kpi-row pc"><div class="kpi-row-lbl">Coordenadores</div><div class="kpi-row-val">1</div></div>
+          <div class="kpi-row pc"><div class="kpi-row-lbl">Faturamento histórico</div><div class="kpi-row-val">~R$ 105k/mês</div></div>
+          <div class="kpi-row pc"><div class="kpi-row-lbl">Média manutenção</div><div class="kpi-row-val">R$ 90k/mês</div></div>
+          <div class="kpi-row pc"><div class="kpi-row-lbl">Capacidade operacional</div><div class="kpi-row-val">~R$ 100k/mês</div></div>
+          <div class="kpi-row pc" style="background:var(--verde-lite)"><div class="kpi-row-lbl">Meta proposta</div><div class="kpi-row-val" style="color:var(--verde)">25% do total</div></div>
+        </div>
+        <div class="kpi-vs-divider"><div class="vs-circle">VS</div></div>
+        <div class="kpi-vs-col">
+          <div class="kpi-vs-label" style="background:var(--azul-lite);color:var(--azul)">Médias Contas</div>
+          <div class="kpi-row mc"><div class="kpi-row-lbl">Municípios</div><div class="kpi-row-val">59</div></div>
+          <div class="kpi-row mc"><div class="kpi-row-lbl">Coordenadores</div><div class="kpi-row-val">3</div></div>
+          <div class="kpi-row mc"><div class="kpi-row-lbl">Faturamento histórico</div><div class="kpi-row-val">Carteira principal</div></div>
+          <div class="kpi-row mc"><div class="kpi-row-lbl">Média manutenção</div><div class="kpi-row-val">Majoritária</div></div>
+          <div class="kpi-row mc"><div class="kpi-row-lbl">Capacidade operacional</div><div class="kpi-row-val">Maior</div></div>
+          <div class="kpi-row mc" style="background:var(--azul-lite)"><div class="kpi-row-lbl">Meta proposta</div><div class="kpi-row-val" style="color:var(--azul)">75% do total</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Principais insights estratégicos
+      </div>
+      <div class="insight green">
+        <div class="insight-icon">✓</div>
+        <div class="insight-body">
+          <strong>Equilíbrio por coordenador</strong>
+          <p>Com a divisão 25%/75%, todos os 4 coordenadores respondem por ~R$ 100k nos meses-base — paridade de responsabilidade que facilita avaliação de desempenho individual.</p>
+        </div>
+      </div>
+      <div class="insight blue">
+        <div class="insight-icon">↑</div>
+        <div class="insight-body">
+          <strong>Alinhamento ao histórico</strong>
+          <p>A meta de ~R$ 100k para Pequenas Contas coincide com o faturamento histórico (~R$ 105k) e a capacidade operacional estimada, tornando a meta realista e sustentável.</p>
+        </div>
+      </div>
+      <div class="insight amber">
+        <div class="insight-icon">!</div>
+        <div class="insight-body">
+          <strong>Picos em Jun, Set e Out</strong>
+          <p>Nesses meses, a meta de Pequenas Contas supera R$ 184k — acima da capacidade estimada de R$ 100k. Requer planejamento antecipado de recursos e eventual reforço de equipe.</p>
+        </div>
+      </div>
+      <div class="insight green">
+        <div class="insight-icon">◉</div>
+        <div class="insight-body">
+          <strong>Sustentação da carteira</strong>
+          <p>Foco em manutenção (média histórica de R$ 90k/mês) cria base de receita recorrente previsível e reduz o risco de churn no segmento de pequenos municípios.</p>
+        </div>
+      </div>
+      <div class="insight red" style="margin-bottom:0">
+        <div class="insight-icon">⚠</div>
+        <div class="insight-body">
+          <strong>Ponto único de falha</strong>
+          <p>Pequenas Contas opera com apenas 1 coordenador para 66 municípios. Protocolo de backup com designação de substituto formal é mandatório para continuidade operacional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== METAS MENSAIS ===== -->
+<div id="tab-meta" class="section">
+  <div class="container">
+    <p class="section-title">Metas Mensais</p>
+    <p class="section-sub">Distribuição mensal da meta de serviços — manutenção e implantação — com divisão por portfólio.</p>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 20V10m4 10V4m4 16v-6m4 6v-3"/></svg>
+        Meta total mensal — manutenção + implantação
+      </div>
+      <div class="chart-wrap" style="height:280px"><canvas id="c-stack"></canvas></div>
+      <div style="display:flex;gap:20px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;background:#2E75B6;display:inline-block"></span>Manutenção</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;background:#52b788;display:inline-block"></span>Implantação</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        Meta por portfólio após divisão 25%/75%
+      </div>
+      <div class="chart-wrap" style="height:260px"><canvas id="c-split"></canvas></div>
+      <div style="display:flex;gap:20px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;background:#2E75B6;display:inline-block"></span>Médias (75%)</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;background:#52b788;display:inline-block"></span>Pequenas (25%)</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;border:1.5px dashed #b45309;display:inline-block"></span>Cap. operacional (~100k)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
+        Detalhamento mensal completo
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mês</th>
+              <th class="num">Manutenção</th>
+              <th class="num">Implantação</th>
+              <th class="num">Total</th>
+              <th class="num">Pequenas (25%)</th>
+              <th class="num">Médias (75%)</th>
+              <th class="num">Por coord. Méd.</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ANÁLISE ===== -->
+<div id="tab-analise" class="section">
+  <div class="container">
+    <p class="section-title">Análise Estratégica</p>
+    <p class="section-sub">Equilíbrio operacional, capacidade de entrega, riscos e avaliação dos fatores de sustentação.</p>
+
+    <div class="grid-2" style="margin-bottom:1.5rem">
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Meta por coordenador (equilíbrio)
+        </div>
+        <div class="chart-wrap" style="height:220px"><canvas id="c-coord"></canvas></div>
+        <div style="display:flex;gap:14px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;background:#52b788;display:inline-block"></span>Coord. Pequenas</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--texto-sub)"><span style="width:8px;height:8px;border-radius:2px;background:#2E75B6;display:inline-block"></span>Cada Coord. Médias</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+          Capacidade vs. meta Pequenas Contas
+        </div>
+        <div class="chart-wrap" style="height:220px"><canvas id="c-cap"></canvas></div>
+        <p style="font-size:11px;color:var(--texto-sub);margin-top:8px;line-height:1.5">Linha tracejada = capacidade operacional estimada (~R$ 100k). Meses acima exigem reforço ou renegociação.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12c.552 0 1-.448 1-1V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><circle cx="18" cy="18" r="3"/><path d="M15.5 15.5L18 18"/></svg>
+        Avaliação de riscos e pontos favoráveis
+      </div>
+      <div class="risk-grid">
+        <div class="risk-card">
+          <span class="risk-tag tag-ok">Favorável</span>
+          <div class="risk-title">Equilíbrio por coordenador</div>
+          <div class="risk-desc">~R$ 100k/coord. cria paridade de responsabilidade. Facilita avaliação de desempenho individual e comparação entre portfólios.</div>
+        </div>
+        <div class="risk-card">
+          <span class="risk-tag tag-ok">Favorável</span>
+          <div class="risk-title">Alinhamento ao histórico</div>
+          <div class="risk-desc">Meta base de R$ 100k alinhada ao faturamento histórico (~R$ 105k) e capacidade operacional estimada. Meta realista e alcançável.</div>
+        </div>
+        <div class="risk-card">
+          <span class="risk-tag tag-ok">Favorável</span>
+          <div class="risk-title">Sustentação da carteira</div>
+          <div class="risk-desc">Foco em manutenção garante receita recorrente previsível e reduz risco de churn nos 66 municípios do portfólio menor.</div>
+        </div>
+        <div class="risk-card">
+          <span class="risk-tag tag-warn">Atenção</span>
+          <div class="risk-title">Participação proporcional</div>
+          <div class="risk-desc">66 municípios = 52,8% da carteira, mas meta de 25% reflete menor porte de receita. Comunicação clara do critério é essencial.</div>
+        </div>
+        <div class="risk-card">
+          <span class="risk-tag tag-warn">Atenção</span>
+          <div class="risk-title">Volatilidade da implantação</div>
+          <div class="risk-desc">Picos em Jun (R$ 245k), Set (R$ 184k) e Out (R$ 207k) superam a capacidade operacional estimada. Requer planejamento antecipado.</div>
+        </div>
+        <div class="risk-card">
+          <span class="risk-tag tag-risk">Risco</span>
+          <div class="risk-title">Ponto único de falha</div>
+          <div class="risk-desc">1 coordenador para 66 municípios. Ausências impactam todo o portfólio. Protocolo de backup com designação formal é mandatório.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Fatores estratégicos de sustentação da proposta
+      </div>
+      <div id="prog-section"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RACIONAL ===== -->
+<div id="tab-racional" class="section">
+  <div class="container">
+    <p class="section-title">Racional Executivo</p>
+    <p class="section-sub">Fundamentos estratégicos, pilares da nova estrutura e argumentos para apresentação à diretoria.</p>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Contexto e motivação estratégica
+      </div>
+      <p style="font-size:13px;color:var(--texto-sub);line-height:1.75;margin-bottom:10px">A criação do Portfólio de Pequenas Contas é uma decisão estrutural de alto valor estratégico. Ao segmentar municípios com recorrente de até R$ 30 mil em uma estrutura dedicada, a empresa endereça uma lacuna recorrente no modelo anterior: a desatenção sistemática a um conjunto expressivo de clientes que, pela lógica de priorização natural da equipe de Médias Contas, ficavam em segundo plano.</p>
+      <p style="font-size:13px;color:var(--texto-sub);line-height:1.75">Este movimento vai além de uma reorganização operacional — é uma reorientação estratégica que reconhece o valor de longo prazo da base de pequenos municípios como fundamento da sustentabilidade comercial, vetor de expansão de serviços e fonte de receita recorrente previsível.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/></svg>
+        Os 5 pilares estratégicos da nova estrutura
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px" id="pilares-section"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.17h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l1.86-1.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Argumentos para a diretoria
+      </div>
+      <div id="args-section"></div>
+    </div>
+
+    <div class="conclusion">
+      <h3>Conclusão Executiva</h3>
+      <p>A proposta de divisão 25% (Pequenas Contas) e 75% (Médias Contas) é a solução técnica e estrategicamente mais equilibrada para o contexto atual. Ela respeita simultaneamente a capacidade operacional instalada, a realidade econômica histórica de cada carteira, o princípio de equidade por coordenador e o objetivo estratégico de fortalecer o portfólio de menor porte como ativo de longo prazo.</p>
+    </div>
+
+    <div class="card" style="border:1px solid #b5d4f4">
+      <div class="card-title" style="color:var(--azul)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Recomendação formal
+      </div>
+      <p style="font-size:13px;color:var(--texto-sub);line-height:1.7">Aprovação para vigência a partir de <strong style="color:var(--texto)">junho/2026</strong>, com revisão formal programada para <strong style="color:var(--texto)">dezembro/2026</strong>, incorporando os resultados reais do 2º semestre como base de calibração para o exercício seguinte. Caso o desempenho supere as projeções, a participação de Pequenas Contas pode ser ajustada progressivamente para <strong style="color:var(--texto)">28–30%</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AÇÕES ===== -->
+<div id="tab-acoes" class="section">
+  <div class="container">
+    <p class="section-title">Ações & Monitoramento</p>
+    <p class="section-sub">Indicadores de acompanhamento, gatilhos de decisão e iniciativas estratégicas complementares.</p>
+
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="metric"><div class="metric-label">Revisão da meta</div><div class="metric-val" style="font-size:1.5rem">Sem.</div><div class="metric-sub">Dez/2026</div></div>
+      <div class="metric"><div class="metric-label">Monitorar entrega</div><div class="metric-val" style="font-size:1.5rem">Mens.</div><div class="metric-sub">Coordenadores</div></div>
+      <div class="metric"><div class="metric-label">Mapear potencial</div><div class="metric-val" style="font-size:1.5rem">60d</div><div class="metric-sub">Prioridade alta</div></div>
+      <div class="metric"><div class="metric-label">Protocolo backup</div><div class="metric-val" style="font-size:1.5rem;color:var(--red)">Já!</div><div class="metric-sub">Mandatório</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Indicadores de acompanhamento
+      </div>
+      <div class="tbl-wrap">
+        <table class="kpi-monitor">
+          <thead>
+            <tr>
+              <th>Indicador</th>
+              <th>Frequência</th>
+              <th>Responsável</th>
+              <th>Gatilho de ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Realização vs. meta por portfólio</td><td>Mensal</td><td>Coordenadores</td><td>&lt; 80%: revisão pipeline · &lt; 60%: escalada à diretoria</td></tr>
+            <tr><td>Ticket médio por município</td><td>Trimestral</td><td>Coordenadores</td><td>Queda &gt; 10%: revisar estratégia de relacionamento</td></tr>
+            <tr><td>Taxa de churn da carteira</td><td>Trimestral</td><td>Diretoria + Coord.</td><td>Qualquer saída: análise de causa raiz em até 30 dias</td></tr>
+            <tr><td>Potencial de upgrade (Peq. → Méd.)</td><td>Semestral</td><td>Coord. Pequenas</td><td>Próximos do limiar R$ 30k: oferta proativa de serviços</td></tr>
+            <tr><td>Capacidade operacional vs. entrega</td><td>Mensal</td><td>Coord. + RH</td><td>Utilização &gt; 90%: avaliar reforço de equipe</td></tr>
+            <tr><td style="font-weight:600">Revisão da divisão de meta</td><td>Semestral</td><td>Diretoria</td><td>Rebalancear com base no histórico real de entregas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Iniciativas estratégicas complementares
+      </div>
+      <div id="suggests-section"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Documento Interno · Uso Restrito à Diretoria · Gestão de Portfólios Comerciais · Jun–Dez/2026
+</footer>
+
+<script>
+const MESES = ['Jun/26','Jul/26','Ago/26','Set/26','Out/26','Nov/26','Dez/26'];
+const MANUT = [435437,402000,402000,493518,402000,402000,402000];
+const IMPL  = [544893,123774,4290,244486,426486,1103,0];
+const TOTAL = MESES.map((_,i)=>MANUT[i]+IMPL[i]);
+const PEQ   = TOTAL.map(v=>Math.round(v*0.25));
+const MED   = TOTAL.map(v=>Math.round(v*0.75));
+const CAP   = 100000;
+
+const fmt = n => 'R$ '+Math.round(n/1000)+'k';
+const fmtFull = n => 'R$ '+n.toLocaleString('pt-BR');
+
+// Tab switching
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  const map={visao:0,meta:1,analise:2,racional:3,acoes:4};
+  document.querySelectorAll('.nav-btn')[map[id]].classList.add('active');
+}
+
+// Charts
+const gridColor='rgba(0,0,0,0.05)';
+const labelColor='#9a9690';
+Chart.defaults.font.family="'DM Sans', sans-serif";
+Chart.defaults.font.size=11;
+
+// Pizza
+new Chart(document.getElementById('c-pizza'),{
+  type:'doughnut',
+  data:{labels:['Pequenas (66)','Médias (59)'],
+    datasets:[{data:[66,59],backgroundColor:['#2d6a4f','#2E75B6'],borderWidth:2,borderColor:'white',hoverOffset:6}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.label}}}}
+});
+
+// Donut
+new Chart(document.getElementById('c-donut'),{
+  type:'doughnut',
+  data:{labels:['Médias (75%)','Pequenas (25%)'],
+    datasets:[{data:[75,25],backgroundColor:['#2E75B6','#52b788'],borderWidth:2,borderColor:'white',hoverOffset:6}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.label}}}}
+});
+
+// Stack
+new Chart(document.getElementById('c-stack'),{
+  type:'bar',
+  data:{labels:MESES,datasets:[
+    {label:'Manutenção',data:MANUT,backgroundColor:'#2E75B6',borderRadius:3,borderSkipped:false},
+    {label:'Implantação',data:IMPL,backgroundColor:'#52b788',borderRadius:3,borderSkipped:false}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    scales:{
+      x:{stacked:true,ticks:{color:labelColor},grid:{display:false}},
+      y:{stacked:true,ticks:{color:labelColor,callback:v=>fmt(v)},grid:{color:gridColor}}
+    },
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.raw)}}}}
+});
+
+// Split
+new Chart(document.getElementById('c-split'),{
+  type:'bar',
+  data:{labels:MESES,datasets:[
+    {label:'Médias (75%)',data:MED,backgroundColor:'#2E75B6',borderRadius:3,borderSkipped:false},
+    {label:'Pequenas (25%)',data:PEQ,backgroundColor:'#52b788',borderRadius:3,borderSkipped:false},
+    {type:'line',label:'Cap. operacional',data:Array(7).fill(CAP),borderColor:'#b45309',borderDash:[6,4],borderWidth:2,pointRadius:0,fill:false,tension:0}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    scales:{
+      x:{ticks:{color:labelColor},grid:{display:false}},
+      y:{ticks:{color:labelColor,callback:v=>fmt(v)},grid:{color:gridColor}}
+    },
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.raw)}}}}
+});
+
+// Coord
+new Chart(document.getElementById('c-coord'),{
+  type:'bar',
+  data:{labels:MESES,datasets:[
+    {label:'Coord. Pequenas',data:PEQ,backgroundColor:'#52b788',borderRadius:3,borderSkipped:false},
+    {label:'Coord. Médias (cada)',data:MED.map(v=>Math.round(v/3)),backgroundColor:'#2E75B6',borderRadius:3,borderSkipped:false},
+    {type:'line',label:'Ref. ~100k',data:Array(7).fill(100000),borderColor:'#9b2335',borderDash:[5,4],borderWidth:2,pointRadius:0,fill:false}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    scales:{
+      x:{ticks:{color:labelColor},grid:{display:false}},
+      y:{ticks:{color:labelColor,callback:v=>fmt(v)},grid:{color:gridColor}}
+    },
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.raw)}}}}
+});
+
+// Cap
+new Chart(document.getElementById('c-cap'),{
+  type:'line',
+  data:{labels:MESES,datasets:[
+    {label:'Meta Pequenas',data:PEQ,borderColor:'#2d6a4f',backgroundColor:'rgba(45,106,79,0.08)',fill:true,tension:0.35,pointRadius:5,pointBackgroundColor:'#2d6a4f',borderWidth:2.5},
+    {label:'Capacidade operacional',data:Array(7).fill(CAP),borderColor:'#b45309',borderDash:[6,5],borderWidth:2,pointRadius:0,fill:false}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    scales:{
+      x:{ticks:{color:labelColor},grid:{display:false}},
+      y:{ticks:{color:labelColor,callback:v=>fmt(v)},grid:{color:gridColor}}
+    },
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.raw)}}}}
+});
+
+// Table
+const tbody = document.getElementById('tbl-body');
+MESES.forEach((m,i)=>{
+  const tr = document.createElement('tr');
+  const isLast = i===MESES.length-1;
+  tr.innerHTML=`
+    <td style="font-weight:500">${m}</td>
+    <td class="num">${fmtFull(MANUT[i])}</td>
+    <td class="num">${fmtFull(IMPL[i])}</td>
+    <td class="num" style="font-weight:600">${fmtFull(TOTAL[i])}</td>
+    <td class="num"><span class="pill-g">${fmtFull(PEQ[i])}</span></td>
+    <td class="num"><span class="pill-b">${fmtFull(MED[i])}</span></td>
+    <td class="num" style="color:var(--azul-mid);font-weight:500">${fmtFull(Math.round(MED[i]/3))}</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+// Progress bars
+const progs=[
+  {label:'Proporcionalidade econômica',pct:92,color:'#2E75B6'},
+  {label:'Equilíbrio por coordenador',pct:95,color:'#2d6a4f'},
+  {label:'Alinhamento à capacidade histórica',pct:88,color:'#2E75B6'},
+  {label:'Sustentabilidade da operação',pct:80,color:'#2d6a4f'},
+  {label:'Potencial de crescimento do portfólio',pct:75,color:'#b45309'},
+  {label:'Cobertura de risco operacional',pct:62,color:'#9b2335'},
+];
+const progEl=document.getElementById('prog-section');
+progs.forEach(p=>{
+  progEl.innerHTML+=`<div class="prog-row"><div class="prog-label"><span>${p.label}</span><span>${p.pct}%</span></div><div class="prog-bg"><div class="prog-fill" style="width:0%;background:${p.color}" data-pct="${p.pct}"></div></div></div>`;
+});
+
+// Pilares
+const pilares=[
+  {n:1,icon:'⚡',title:'Eficiência operacional',text:'Especialização das equipes em perfis homogêneos de clientes, reduzindo dispersão e aumentando produtividade por município atendido.'},
+  {n:2,icon:'★',title:'Qualidade de atendimento',text:'Maior frequência de contato e menor dispersão de foco resultam em atendimento mais ágil, personalizado e eficaz.'},
+  {n:3,icon:'◈',title:'Proximidade com o cliente',text:'Relacionamento fortalecido com municípios menores, aumentando satisfação, fidelização e reduzindo o risco de churn silencioso.'},
+  {n:4,icon:'◉',title:'Sustentação da carteira',text:'Atenção dedicada a contratos de manutenção protege a base de receita recorrente previsível e cria um piso financeiro consistente.'},
+  {n:5,icon:'↑',title:'Ampliação de oportunidades',text:'Identificação de demandas latentes não exploradas no modelo anterior gera novos vetores de crescimento orgânico de serviços.'},
+];
+const pilaresEl=document.getElementById('pilares-section');
+pilares.forEach(p=>{
+  pilaresEl.innerHTML+=`<div class="pillar"><div class="pillar-num">${p.n}</div><div><div class="pillar-title">${p.title}</div><div class="pillar-text">${p.text}</div></div></div>`;
+});
+
+// Args
+const args=[
+  {n:1,title:'Proporcionalidade econômica com equidade operacional',text:'A divisão é derivada da realidade econômica documentada. O faturamento histórico (~R$ 105k/mês) representa ~25% da meta de manutenção pura (R$ 402k). A meta formaliza um potencial já demonstrado — não é aspiracional.'},
+  {n:2,title:'Governança pela unidade "meta por coordenador"',text:'~R$ 100k/coordenador cria um padrão auditável e replicável. Permite à diretoria comparar eficiência entre portfólios com denominador comum, independentemente do porte gerenciado.'},
+  {n:3,title:'Proteção da receita recorrente como ativo estratégico',text:'A média histórica de manutenção de R$ 90k demonstra um piso de receita consistente. Perder clientes por negligência operacional seria economicamente ineficiente e difícil de recuperar.'},
+  {n:4,title:'Modelo evolutivo com revisão programada',text:'Revisão semestral elimina o risco de engessamento. Se a capacidade de entrega superar as projeções, a meta pode ser ajustada progressivamente para 28–30% — preservando crescimento sustentado e motivação da equipe.'},
+  {n:5,title:'Retorno sobre investimento estrutural mensurável',text:'ROI mensurável: redução de churn, aumento de ticket médio e geração de oportunidades antes invisíveis. O efeito compound sobre a receita recorrente se consolida ao longo dos semestres.'},
+];
+const argsEl=document.getElementById('args-section');
+args.forEach(a=>{
+  argsEl.innerHTML+=`<div class="arg"><div class="arg-num">${a.n}</div><div><div class="arg-title">${a.title}</div><div class="arg-text">${a.text}</div></div></div>`;
+});
+
+// Suggests
+const suggests=[
+  {icon:'🔍',title:'Mapeamento de potencial por município',text:'Primeiros 60 dias: elaborar mapa de potencial de receita por município para identificar clientes com maior capacidade de expansão de serviços e priorizar esforços de relacionamento.'},
+  {icon:'🛡',title:'Protocolo de backup operacional',text:'Designar formalmente um coordenador de Médias Contas como substituto para Pequenas Contas, com briefing de carteira documentado e atualizado trimestralmente.'},
+  {icon:'🔄',title:'Cadência de revisão com dados reais',text:'Após o 1º semestre, ajuste fino da divisão com base em entregas reais. Potencial de elevação para 28–30% caso o desempenho supere as projeções iniciais.'},
+  {icon:'📞',title:'Programa de desenvolvimento da carteira',text:'Visitas proativas estruturadas: trimestral para menores clientes, mensal para municípios próximos do limiar de R$ 30k. Métricas de relacionamento desvinculadas da meta financeira.'},
+  {icon:'↕',title:'Critérios formais de migração entre portfólios',text:'Período de carência de 3 meses após superação do limiar antes da migração formal, evitando movimentação excessiva de carteira e preservando o vínculo com o gestor de relacionamento.'},
+];
+const sugEl=document.getElementById('suggests-section');
+suggests.forEach(s=>{
+  sugEl.innerHTML+=`<div class="suggest"><div class="suggest-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><div class="suggest-title">${s.title}</div><div class="suggest-text">${s.text}</div></div></div>`;
+});
+
+// Animate progress bars on scroll / tab switch
+function animateProgs(){
+  document.querySelectorAll('.prog-fill').forEach(el=>{
+    el.style.width=el.dataset.pct+'%';
+  });
+}
+setTimeout(()=>{
+  const orig=showTab;
+  window.showTab=function(id){
+    orig(id);
+    if(id==='analise') setTimeout(animateProgs,200);
+  };
+  if(document.getElementById('tab-analise').classList.contains('active')) animateProgs();
+},100);
+</script>
+</body>
+</html>
